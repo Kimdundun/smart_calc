@@ -361,11 +361,7 @@ function initCurrencyCalc() {
         const inUsd = val / exchangeRates[fromSel.value];
         const res = inUsd * exchangeRates[toSel.value];
         
-        if(toSel.value === 'KRW' || toSel.value === 'JPY') {
-            toVal.value = Math.round(res);
-        } else {
-            toVal.value = res.toFixed(2);
-        }
+        toVal.value = res.toFixed(2);
     }
 
     [fromVal, fromSel, toSel].forEach(el => el.addEventListener('input', convertCurrency));
