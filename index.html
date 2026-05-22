@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Calc - Premium Multi-Calculator</title>
+    <!-- Google Fonts Poppins & Outfit -->
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+    <!-- Animated background orbs -->
+    <div class="orb-container">
+        <div class="glow-orb orb-1"></div>
+        <div class="glow-orb orb-2"></div>
+        <div class="glow-orb orb-3"></div>
+    </div>
+
+    <div class="app-container glass">
+        <!-- Header / Navigation -->
+        <header>
+            <div class="logo">
+                <div class="logo-badge">
+                    <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="4" y="2" width="16" height="20" rx="2" ry="2"></rect>
+                        <line x1="8" y1="6" x2="16" y2="6"></line>
+                        <line x1="16" y1="14" x2="16" y2="18"></line>
+                        <line x1="16" y1="10" x2="16" y2="10"></line>
+                        <line x1="12" y1="10" x2="12" y2="10"></line>
+                        <line x1="8" y1="10" x2="8" y2="10"></line>
+                        <line x1="12" y1="14" x2="12" y2="14"></line>
+                        <line x1="8" y1="14" x2="8" y2="14"></line>
+                        <line x1="12" y1="18" x2="12" y2="18"></line>
+                        <line x1="8" y1="18" x2="8" y2="18"></line>
+                    </svg>
+                </div>
+                <span class="logo-text">Smart<span class="accent">Calc</span></span>
+                <span class="logo-sub-badge">PRO</span>
+            </div>
+            <div class="tabs-wrapper">
+                <nav class="tabs" id="tabs-nav">
+                    <div class="tab-indicator" id="tab-indicator"></div>
+                    <button class="tab-btn active" data-target="standard">기본</button>
+                    <button class="tab-btn" data-target="scientific">공학용</button>
+                    <button class="tab-btn" data-target="date">날짜</button>
+                    <button class="tab-btn" data-target="currency">환율</button>
+                    <button class="tab-btn" data-target="unit">단위</button>
+                </nav>
+            </div>
+            <div class="header-controls">
+                <button id="theme-toggle" class="icon-btn" aria-label="Toggle Theme">☀️</button>
+                <button id="history-toggle" class="icon-btn mobile-only" aria-label="Toggle History">🕒</button>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Calculator Container -->
+            <div class="calculator-container">
+                
+                <!-- Display Area -->
+                <div class="display-wrapper">
+                    <div class="display">
+                        <div id="equation" class="equation"></div>
+                        <div id="result" class="result">0</div>
+                    </div>
+                </div>
+
+                <!-- Standard Calculator -->
+                <div id="standard" class="panel active">
+                    <div class="keypad standard-keypad">
+                        <button class="btn btn-ctrl" data-action="clear">AC</button>
+                        <button class="btn btn-ctrl" data-action="delete">⌫</button>
+                        <button class="btn btn-ctrl" data-action="percent">%</button>
+                        <button class="btn btn-op" data-value="/">÷</button>
+
+                        <button class="btn btn-num" data-value="7">7</button>
+                        <button class="btn btn-num" data-value="8">8</button>
+                        <button class="btn btn-num" data-value="9">9</button>
+                        <button class="btn btn-op" data-value="*">×</button>
+
+                        <button class="btn btn-num" data-value="4">4</button>
+                        <button class="btn btn-num" data-value="5">5</button>
+                        <button class="btn btn-num" data-value="6">6</button>
+                        <button class="btn btn-op" data-value="-">−</button>
+
+                        <button class="btn btn-num" data-value="1">1</button>
+                        <button class="btn btn-num" data-value="2">2</button>
+                        <button class="btn btn-num" data-value="3">3</button>
+                        <button class="btn btn-op" data-value="+">+</button>
+
+                        <button class="btn btn-num" data-action="toggle-sign">+/-</button>
+                        <button class="btn btn-num" data-value="0">0</button>
+                        <button class="btn btn-num" data-value=".">.</button>
+                        <button class="btn btn-eq" data-action="calculate">=</button>
+                    </div>
+                </div>
+
+                <!-- Scientific Calculator -->
+                <div id="scientific" class="panel">
+                    <div class="keypad scientific-keypad">
+                        <!-- Scientific buttons -->
+                        <button class="btn btn-sci" data-action="sci" data-value="sin">sin</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="cos">cos</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="tan">tan</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="log">log</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="ln">ln</button>
+                        
+                        <button class="btn btn-sci" data-action="num" data-value="(">(</button>
+                        <button class="btn btn-sci" data-action="num" data-value=")">)</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="sqrt">√</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="^">^</button>
+                        <button class="btn btn-sci" data-action="sci" data-value="pi">π</button>
+
+                        <!-- Standard integrated -->
+                        <button class="btn btn-ctrl" data-action="clear">AC</button>
+                        <button class="btn btn-num" data-value="7">7</button>
+                        <button class="btn btn-num" data-value="8">8</button>
+                        <button class="btn btn-num" data-value="9">9</button>
+                        <button class="btn btn-op" data-value="/">÷</button>
+
+                        <button class="btn btn-ctrl" data-action="delete">⌫</button>
+                        <button class="btn btn-num" data-value="4">4</button>
+                        <button class="btn btn-num" data-value="5">5</button>
+                        <button class="btn btn-num" data-value="6">6</button>
+                        <button class="btn btn-op" data-value="*">×</button>
+
+                        <button class="btn btn-sci" data-action="sci" data-value="e">e</button>
+                        <button class="btn btn-num" data-value="1">1</button>
+                        <button class="btn btn-num" data-value="2">2</button>
+                        <button class="btn btn-num" data-value="3">3</button>
+                        <button class="btn btn-op" data-value="-">−</button>
+
+                        <button class="btn btn-sci" data-action="sci" data-value="fact">n!</button>
+                        <button class="btn btn-num" data-action="toggle-sign">+/-</button>
+                        <button class="btn btn-num" data-value="0">0</button>
+                        <button class="btn btn-num" data-value=".">.</button>
+                        <button class="btn btn-op" data-value="+">+</button>
+                        
+                        <button class="btn btn-eq" style="grid-column: span 5;" data-action="calculate">=</button>
+                    </div>
+                </div>
+
+                <!-- Date Calculator -->
+                <div id="date" class="panel custom-panel">
+                    <div class="converter-container">
+                        <div class="form-group">
+                            <label>모드</label>
+                            <select id="date-mode" class="custom-select">
+                                <option value="diff">두 날짜 차이 (D-day)</option>
+                                <option value="add">날짜 더하기/빼기</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>기준일 (시작일)</label>
+                            <input type="date" id="date-start" class="custom-input">
+                        </div>
+                        <div class="form-group" id="date-end-group">
+                            <label>종료일</label>
+                            <input type="date" id="date-end" class="custom-input">
+                        </div>
+                        <div class="form-group hidden" id="date-days-group">
+                            <label>며칠 전/후 (예: 100)</label>
+                            <input type="number" id="date-days" placeholder="숫자를 입력하세요" class="custom-input">
+                        </div>
+                        <button class="btn-primary-neon" id="btn-calc-date">계산하기</button>
+                        <div class="calc-result-box glow-card" id="date-result">
+                            결과가 여기에 표시됩니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Currency Calculator -->
+                <div id="currency" class="panel custom-panel">
+                    <div class="converter-container">
+                        <div class="rate-info" id="rate-info">환율 정보 불러오는 중...</div>
+                        <div class="input-group">
+                            <input type="number" id="curr-from-val" value="1" min="0" class="custom-input">
+                            <select id="curr-from" class="custom-select-small">
+                                <option value="USD">USD 🇺🇸</option>
+                                <option value="KRW" selected>KRW 🇰🇷</option>
+                                <option value="JPY">JPY 🇯🇵</option>
+                                <option value="EUR">EUR 🇪🇺</option>
+                                <option value="CNY">CNY 🇨🇳</option>
+                            </select>
+                        </div>
+                        <div class="swap-icon-container">
+                            <div class="swap-icon" id="swap-currency">⇅</div>
+                        </div>
+                        <div class="input-group">
+                            <input type="number" id="curr-to-val" readonly class="custom-input readonly">
+                            <select id="curr-to" class="custom-select-small">
+                                <option value="USD" selected>USD 🇺🇸</option>
+                                <option value="KRW">KRW 🇰🇷</option>
+                                <option value="JPY">JPY 🇯🇵</option>
+                                <option value="EUR">EUR 🇪🇺</option>
+                                <option value="CNY">CNY 🇨🇳</option>
+                            </select>
+                        </div>
+                        <div class="calc-result-box glow-card info-box">
+                            Open.ER-API 실시간 데이터를 사용하여 계산합니다.
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Unit Converter -->
+                <div id="unit" class="panel custom-panel">
+                    <div class="converter-container">
+                        <div class="form-group">
+                            <label>변환 종류</label>
+                            <select id="unit-type" class="custom-select">
+                                <option value="length">길이 📏</option>
+                                <option value="area">면적 🗺️</option>
+                                <option value="weight">무게 ⚖️</option>
+                                <option value="volume">부피 🧪</option>
+                                <option value="temp">온도 🌡️</option>
+                                <option value="speed">속도 ⚡</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <input type="number" id="unit-from-val" value="1" class="custom-input">
+                            <select id="unit-from" class="custom-select-small"></select>
+                        </div>
+                        <div class="swap-icon-container">
+                            <div class="swap-icon" id="swap-unit">⇅</div>
+                        </div>
+                        <div class="input-group">
+                            <input type="number" id="unit-to-val" readonly class="custom-input readonly">
+                            <select id="unit-to" class="custom-select-small"></select>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- History Panel -->
+            <aside class="history-panel" id="history-panel">
+                <div class="history-header">
+                    <h3>계산 기록</h3>
+                    <div class="history-actions">
+                        <button class="icon-btn" id="clear-history" aria-label="Clear History" title="기록 지우기">🗑️</button>
+                        <button class="icon-btn mobile-only" id="close-history">✕</button>
+                    </div>
+                </div>
+                <div class="history-list" id="history-list">
+                    <!-- History items injected by JS -->
+                </div>
+            </aside>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
