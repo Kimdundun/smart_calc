@@ -11,6 +11,18 @@ const resultEl = document.getElementById('result');
 const equationEl = document.getElementById('equation');
 const historyList = document.getElementById('history-list');
 
+// --- Number Formatting Helper ---
+function formatNumber(numStr) {
+    if (numStr === 'Error' || numStr === '' || numStr === undefined) return numStr;
+    const num = parseFloat(numStr);
+    if (isNaN(num)) return numStr;
+    // Split into integer and decimal parts
+    const parts = numStr.toString().split('.');
+    // Add commas to integer part
+    parts[0] = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ',');
+    return parts.join('.');
+}
+
 // --- Initialization ---
 document.addEventListener('DOMContentLoaded', () => {
     initTabs();
@@ -235,7 +247,7 @@ function calculateResult() {
 }
 
 function updateDisplay() {
-    resultEl.innerText = currentInput;
+    resultEl.innerText = formatNumber(currentInput);
     equationEl.innerText = equation;
 }
 
@@ -267,7 +279,7 @@ function renderHistory() {
     history.forEach(item => {
         let div = document.createElement('div');
         div.className = 'history-item';
-        div.innerHTML = `<div class="history-eq">${item.eq}</div><div class="history-res">${item.res}</div>`;
+        div.innerHTML = `<div class="history-eq">${item.eq}</div><div class="history-res">${formatNumber(item.res.toString())}</div>`;
         div.addEventListener('click', () => {
             currentInput = item.res.toString();
             equation = '';
@@ -361,10 +373,12 @@ function initCurrencyCalc() {
         const inUsd = val / exchangeRates[fromSel.value];
         const res = inUsd * exchangeRates[toSel.value];
         
-        toVal.value = res.toFixed(2);
+        toVal.value = formatNumber(res.toFixed(2));
     }
 
-    [fromVal, fromSel, toSel].forEach(el => el.addEventListener('input', convertCurrency));
+    fromVal.addEventListener('input', convertCurrency);
+    fromSel.addEventListener('change', convertCurrency);
+    toSel.addEventListener('change', convertCurrency);
 
     swapBtn.addEventListener('click', () => {
         const temp = fromSel.value;
@@ -428,16 +442,18 @@ function initUnitCalc() {
             if (target === 'F') res = (inC * 9/5) + 32;
             else if (target === 'K') res = inC + 273.15;
             
-            toVal.value = (Math.round(res * 10000) / 10000).toString();
+            toVal.value = formatNumber((Math.round(res * 10000) / 10000).toString());
         } else {
             const inBase = v * unitData[type][f];
             const res = inBase / unitData[type][t];
-            toVal.value = (Math.round(res * 1000000) / 1000000).toString();
+            toVal.value = formatNumber((Math.round(res * 1000000) / 1000000).toString());
         }
     }
 
     typeSel.addEventListener('change', populateSelects);
-    [fromVal, fromSel, toSel].forEach(el => el.addEventListener('input', convertUnit));
+    fromVal.addEventListener('input', convertUnit);
+    fromSel.addEventListener('change', convertUnit);
+    toSel.addEventListener('change', convertUnit);
     
     swapBtn.addEventListener('click', () => {
         const temp = fromSel.value;
